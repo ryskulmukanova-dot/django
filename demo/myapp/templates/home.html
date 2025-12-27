@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+<h1>Программирования</h1>
+
+<div class="d-flex flex-wrap gap-4">
+  {% for course in courses %}
+  
+    <div class="card" style="width: 18rem;">
+    <img src="{{ course.img_url }}" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">{{ course.name }} {{ course.id }}</h5>
+        <p class="card-text">{{ course.description }}</p>
+        <a href="{% url 'course' course.id %}" class="btn btn-primary">Go somewhere</a>
+      </div>
+    </div>
+{% endfor %}
+</div>
+ 
+
+
+
+{% endblock %} 

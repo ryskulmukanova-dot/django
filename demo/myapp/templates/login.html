@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<h1>login</h1>
+<div style ="max-width: 50%; margin: auto;">   
+ <form method="POST">
+  {% csrf_token %}
+
+  <div class="mb-3">
+    <label class="form-label">Email address</label>
+    <input type="email" class="form-control" id="email" name="email">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Password</label>
+    <input type="password" class="form-control" id="password" name="password">
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>   
+</div>
+
+
+{% endblock %}

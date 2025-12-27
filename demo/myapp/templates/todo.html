@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Home - My Website{% endblock %}
+
+{% block content %}
+
+<h1>Todo List</h1>
+<button class="btn btn-danger">add todo</button>
+<ul class="list-group">
+    {% for item in items %}
+    <li class="list-group-item">
+      {{item.title}}:
+        {% if item.completed %}
+           <span class="badge bg-success">орындалды</span>
+          
+        {% else %}
+           <span class="badge bg-warning">орындалмады</span>
+        {% endif %}
+    </li>
+    {% empty %}
+    <li>No todo items found.</li>
+    {% endfor %}
+
+{% endblock %}
